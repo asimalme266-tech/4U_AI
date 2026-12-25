@@ -1,0 +1,390 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: #f7f8fa;
+  color: #111827;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Balanced headlines */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Smooth GPU-only slide entrance animations */
+@keyframes ss-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ss-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ss-scale-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ss-deck-swipe {
+  from {
+    opacity: 0;
+    transform: translate3d(36px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ss-deck-swipe-prev {
+  from {
+    opacity: 0;
+    transform: translate3d(-36px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ss-curtain {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes ss-item-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ss-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ss-float-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.anim-stage-fade {
+  animation: ss-fade var(--ss-dur, 480ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-stage-slide-up {
+  animation: ss-slide-up var(--ss-dur, 520ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-stage-scale-pop {
+  animation: ss-scale-pop var(--ss-dur, 500ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-stage-swipe {
+  animation: ss-deck-swipe var(--ss-dur, 500ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-stage-swipe-prev {
+  animation: ss-deck-swipe-prev var(--ss-dur, 500ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-stage-curtain {
+  animation: ss-curtain var(--ss-dur, 620ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-stagger-item {
+  opacity: 0;
+  animation: ss-item-rise 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-accent-line {
+  transform-origin: left center;
+  animation: ss-grow-x 600ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.anim-float-subtle {
+  animation: ss-float-gentle 5.5s ease-in-out infinite;
+}
+
+/* Continuous animated geometric shape presets (GPU transform/opacity only) */
+@keyframes ss-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ss-orbit-spin-rev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes ss-wave-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-24px, -6px, 0);
+  }
+}
+
+@keyframes ss-wave-drift-slow {
+  0%,
+  100% {
+    transform: translate3d(-12px, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, 5px, 0);
+  }
+}
+
+@keyframes ss-block-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(8px, -12px, 0) rotate(6deg);
+  }
+}
+
+@keyframes ss-block-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-10px, 10px, 0) rotate(-7deg);
+  }
+}
+
+@keyframes ss-prism-breathe {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.09) rotate(8deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes ss-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.35);
+  }
+}
+
+.shape-orbit-spin {
+  transform-origin: center;
+  animation: ss-orbit-spin 28s linear infinite;
+}
+
+.shape-orbit-spin-rev {
+  transform-origin: center;
+  animation: ss-orbit-spin-rev 20s linear infinite;
+}
+
+.shape-wave-a {
+  animation: ss-wave-drift 11s ease-in-out infinite;
+}
+
+.shape-wave-b {
+  animation: ss-wave-drift-slow 15s ease-in-out infinite;
+}
+
+.shape-block-a {
+  transform-origin: center;
+  animation: ss-block-float-a 8.5s ease-in-out infinite;
+}
+
+.shape-block-b {
+  transform-origin: center;
+  animation: ss-block-float-b 10.5s ease-in-out infinite;
+}
+
+.shape-prism {
+  transform-origin: center;
+  animation: ss-prism-breathe 9s ease-in-out infinite;
+}
+
+.shape-dot {
+  transform-origin: center;
+  animation: ss-dot-pulse 4.6s ease-in-out infinite;
+}
+
+/* 3D Flashcard Flip */
+.flashcard-perspective {
+  perspective: 1200px;
+}
+
+.flashcard-inner {
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .anim-stage-fade,
+  .anim-stage-slide-up,
+  .anim-stage-scale-pop,
+  .anim-stage-swipe,
+  .anim-stage-swipe-prev,
+  .anim-stage-curtain,
+  .anim-stagger-item,
+  .anim-accent-line,
+  .anim-float-subtle,
+  .shape-orbit-spin,
+  .shape-orbit-spin-rev,
+  .shape-wave-a,
+  .shape-wave-b,
+  .shape-block-a,
+  .shape-block-b,
+  .shape-prism,
+  .shape-dot {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .flashcard-inner {
+    transition: none !important;
+  }
+}
+
+/* Clean scrollbars */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.16);
+  border-radius: 9999px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.28);
+}
+
+/* Print / Save as PDF academic formatting */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.55in;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}

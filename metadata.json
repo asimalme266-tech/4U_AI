@@ -1,0 +1,6 @@
+{
+  "name": "SlideScholar",
+  "description": "AI presentation studio for students to build animated slide decks, edit slides live, create PDF study guides, and export self-contained presentations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
